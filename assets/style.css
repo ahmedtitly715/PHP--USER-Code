@@ -1,0 +1,293 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+body {
+  background: radial-gradient(circle at center, #0f172a, #020617);
+}
+
+.wrapper {
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #a78bfa;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav-links a {
+  text-decoration: none;
+  margin-left: 20px;
+  color: #cbd5f5;
+  transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+  color: #8b5cf6;
+}
+
+/* Center Container */
+.container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Card Design */
+.card {
+  width: 380px;
+  padding: 35px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.2);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.card h2 {
+  text-align: center;
+  color: white;
+  margin-bottom: 5px;
+  font-size: 28px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #94a3b8;
+  margin-bottom: 25px;
+}
+
+/* Form */
+form label {
+  color: #cbd5f5;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 6px;
+  margin-top: 15px;
+}
+
+form input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: #e2e8f0;
+  font-size: 14px;
+}
+
+/* Button */
+.registerbtn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.registerbtn:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+/* Divider */
+.divider {
+  text-align: center;
+  color: #64748b;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+/* Login text */
+.login-text {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.login-text a {
+  color: #8b5cf6;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-text a:hover {
+  text-decoration: underline;
+}
+.table-card {
+  display: flex;
+  width: 600px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  min-height: calc(100vh - 70px); /* navbar বাদে বাকি পুরো height */
+  display: flex;
+  justify-content: center;   /* ✅ আড়াআড়ি center */
+  align-items: center;       /* ✅ উপর-নিচ center */
+  padding: 2rem;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2.5rem;
+  background: rgba(6, 12, 26, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  position: sticky;
+
+  z-index: 100;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #451a8f, #8e1bfa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: white;
+}
+
+.user-email {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+
+.logout-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.08);
+  color: #f87171;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.btn-edit {
+  padding: 3px 12px;
+  border-radius: 30px;
+  border: #451a8f solid 1px;
+  color: #0f172a;
+  text-decoration: none;
+  text-align: center;
+  font-size: 17px;
+}
+
+.btn-edit:hover {
+  background: rgba(99, 102, 241, 0.22);
+  text-decoration: underline;
+}
+
+.btn-delete {
+  padding: 3px 15px;
+  border-radius: 30px;
+  border: 1px solid rgba(216, 22, 22, 0.3);
+  background: rgba(73, 11, 11, 0.08);
+  color: #6e1111;
+  text-decoration: none;
+  text-align: center;
+  font-size: 17px;
+}
+
+.btn-delete:hover {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.45);
+  text-decoration: underline;
+}
+
+table {
+  background-color: rgb(180, 180, 180);
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td,
+th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 10px;
+  color: #34126e;
+  font-size: 20px;
+  background: linear-gradient(90deg, #9d9da1, #9489a5);
+}
+
+tr:nth-child(even) {
+  background: linear-gradient(90deg, #bdbdc0, #656368);
+}
+  .alert-success {
+
+   
+    color: rgb(133, 16, 16);
+
+    width: fit-content;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+  }
+  .alert-success-one {
+   /* min-height: calc(10% - 100px); navbar বাদে বাকি পুরো height */
+    color: rgb(224, 219, 219);
+
+    width: fit-content;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+  }
+.wrapper-one {
+  min-height: calc(100vh - 70px); /* navbar বাদে বাকি পুরো height */
+  display: flex;
+  justify-content: center;   /* ✅ আড়াআড়ি center */
+  align-items: center;       /* ✅ উপর-নিচ center */
+  padding: 2rem;
+}
+
+.card-one {
+    width: 380px;
+  padding: 35px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.2);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
