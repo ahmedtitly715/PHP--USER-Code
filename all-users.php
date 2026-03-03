@@ -16,8 +16,10 @@ $result     = mysqli_query($connection, $queryOne);
 $loggedUser = mysqli_fetch_assoc($result);
 
 $email = $loggedUser['email'];
+$userstatus = $loggedUser['status'];
+$isAdmin = ($userstatus == 1);
 
-$query  = "select * from users";
+$query  = "select * from users where id != $id";
 $result = mysqli_query($connection, $query);
 
 ?>
@@ -64,6 +66,9 @@ $status = $_GET['status'] ?? '';
         <div class="avatar">A</div>
         <span class="user-email"><?php echo $email ?></span>
       </div>
+        <?php if ($isAdmin): ?>
+    <a href="edit_user.php?editId=<?php echo $id ?>" class="btn-edit admin-edit">Edit</a>
+  <?php endif; ?>
       <a href="login.php" class="logout-btn">
         Logout
       </a>
@@ -73,8 +78,10 @@ $status = $_GET['status'] ?? '';
         <th>ID</th>
         <th>email</th>
         <!-- <th>quantity_sold</th> -->
+         <?php if ($isAdmin): ?>
         <th>Edit</th>
         <th>Delete</th>
+        <?php endif; ?>
       </tr>
 
       <?php while ($data = mysqli_fetch_assoc($result)) { ?>
@@ -82,10 +89,14 @@ $status = $_GET['status'] ?? '';
           <td><?php echo $data['id'] ?></td>
           <td><?php echo $data['email'] ?></td>
 
-          <td><a href="edit_user.php?editId=<?php echo $data['id'] ?>" class="btn-edit">Edit</a></td>
+           <?php if ($isAdmin): ?>
 
-          <td><a href="delete.php?deleteId=<?php echo $data['id']; ?>" class="btn-delete" onclick="return confirm('Are you sure?')">Delete</a></td>
+          <td><a href="edit_user.php?editId=<?php echo $data['id'] ?>" class="btn-edit ">Edit</a></td>
 
+          <td><a href="delete.php?deleteId=<?php echo $data['id']; ?>" class="btn-delete " onclick="return confirm('Are you sure?')">Delete</a></td>
+
+
+        <?php endif; ?>
         </tr>
       <?php } ?>
 

@@ -61,7 +61,7 @@ $status = $_GET['status'] ?? '';
 
         <p class="login-text">
           Don't have an account?
-          <a href="login.php">✦ Register</a>
+          <a href="register.php">✦ Register</a>
         </p>
       </div>
     </div>

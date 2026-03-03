@@ -44,6 +44,8 @@
         <p class="login-text">
           Already have an account?
           <a href="login.php">Login →</a>
+          <br>
+          <a href="admin-register.php">Admin Register →</a>
         </p>
       </div>
     </div>

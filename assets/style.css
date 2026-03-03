@@ -26,7 +26,7 @@ body {
 }
 
 .logo {
-  font-size: 22px;
+  font-size: 30px;
   font-weight: bold;
 }
 
@@ -35,6 +35,7 @@ body {
   margin-left: 20px;
   color: #cbd5f5;
   transition: 0.3s;
+  font-size: 22px;
 }
 
 .nav-links a:hover,
@@ -138,15 +139,15 @@ form input {
 }
 .table-card {
   display: flex;
-  width: 600px;
+  width: 700px;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   margin: 0 auto;
-  min-height: calc(100vh - 70px); /* navbar বাদে বাকি পুরো height */
+  min-height: calc(100vh - 70px);
   display: flex;
-  justify-content: center;   /* ✅ আড়াআড়ি center */
-  align-items: center;       /* ✅ উপর-নিচ center */
+  justify-content: center;  
+  align-items: center;    
   padding: 2rem;
 }
 
@@ -216,7 +217,7 @@ form input {
 }
 
 .btn-edit:hover {
-  background: rgba(99, 102, 241, 0.22);
+
   text-decoration: underline;
 }
 
@@ -232,8 +233,7 @@ form input {
 }
 
 .btn-delete:hover {
-  background: rgba(239, 68, 68, 0.22);
-  border-color: rgba(239, 68, 68, 0.45);
+
   text-decoration: underline;
 }
 
@@ -290,4 +290,14 @@ tr:nth-child(even) {
   backdrop-filter: blur(12px);
   box-shadow: 0 0 40px rgba(139, 92, 246, 0.2);
   border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.adminbtn{
+    background: linear-gradient(90deg, #610e0e, #e4122e);
+}
+.admin-edit{
+    border: black solid 1px;
+  color: rgb(71, 13, 78);
+  background: #a498b1;
+  margin-left: 130px;
 }

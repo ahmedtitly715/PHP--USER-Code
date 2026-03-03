@@ -4,21 +4,38 @@
 session_start();
 
 
-    include_once 'config.php';
+include_once 'config.php';
 
-    if (! $connection) {
+if (! $connection) {
     throw new Exception("Not Connected<br>");
-    }
+}
 
-    $action = $_POST['action'];
+$action = $_POST['action'];
 
-    if ($action == 'register') {
+if ($action == 'register') {
 
     $email = $_POST['email'];
 
     $password = $_POST['psw'];
 
-    if ($email != "" && $password != "") {
+    $statusAdmin = $_POST['statusAdmin'];
+
+    if ($status == 1) {
+
+        if ($email != "" && $password != "") {
+            $query  = "insert into users(email, password , statusAdmin) values('$email', '$password', '$statusAdmin')";
+            $isDone = mysqli_query($connection, $query);
+
+            if ($isDone) {
+
+                $status = "Successfully inserted";
+                header("location:all-users.php?status={$status}");
+            } else {
+                echo "Not inserted";
+            }
+        }
+    }
+     else if ($email != "" && $password != "") {
         $query  = "insert into users(email, password) values('$email', '$password')";
         $isDone = mysqli_query($connection, $query);
 
@@ -26,12 +43,11 @@ session_start();
 
             $status = "Successfully inserted";
             header("location:all-users.php?status={$status}");
-
         } else {
             echo "Not inserted";
         }
     }
-    } else if ($action == 'edit') {
+} else if ($action == 'edit') {
 
     $email = $_POST['email'];
 
@@ -43,8 +59,7 @@ session_start();
 
     $status = "Updated Successfully";
     header("location:all-users.php?status={$status}");
-
-    } else if ($action == 'login') {
+} else if ($action == 'login') {
     $email = $_POST['email'];
 
     $formPassword = $_POST['psw'];
@@ -60,18 +75,15 @@ session_start();
         $userId =  $data['id'];
 
         if ($DbPassword === $formPassword) {
-          
+
             $_SESSION['id'] = $userId;
             header('location:all-users.php');
         } else {
             $status = 'Email and password are not matched';
             header("location:login.php?status={$status}");
-
         }
-
     } else {
         $status = 'Given Email is not registered';
         header("location:login.php?status={$status}");
     }
-
 }
